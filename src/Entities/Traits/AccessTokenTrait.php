@@ -41,7 +41,7 @@ trait AccessTokenTrait
             ->issuedAt(new \DateTimeImmutable())
             ->canOnlyBeUsedAfter(new \DateTimeImmutable())
             ->expiresAt($this->getExpiryDateTime())
-            ->relatedTo((string) ($this->getUserIdentifier() ?? $this->getClient()->getIdentifier()))
+            ->relatedTo((string) $this->getUserIdentifier())
             ->withClaim('scopes', $this->getScopes())
             ->withClaim('claims', $this->getClaims())
             ->getToken($config->signer(), $config->signingKey())
